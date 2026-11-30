@@ -683,7 +683,7 @@ ON dbo.Lab_BigSort (BatchNo) WITH FULLSCAN, NORECOMPUTE;
 GO
 
 DECLARE @i INT = 0;
-WHILE @i < 8                                   -- 8 بدل 10
+WHILE @i < 6                                 -- 8 بدل 10
 BEGIN
     INSERT INTO dbo.Lab_BigSort (BatchNo, CustomerCode, SortKey, Filler)
     SELECT 2 + ABS(CHECKSUM(NEWID())) % 50,
@@ -695,7 +695,7 @@ BEGIN
 END;
 GO
 
-SELECT COUNT(*) AS TotalRows FROM dbo.Lab_BigSort;   -- 256000
+SELECT COUNT(*) AS TotalRows FROM dbo.Lab_BigSort;   -- 64000
 GO
 
 DBCC SHOW_STATISTICS ('dbo.Lab_BigSort', 'ST_Lab_BigSort_BatchNo') WITH STAT_HEADER, HISTOGRAM;
